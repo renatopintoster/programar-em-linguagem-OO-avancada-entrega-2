@@ -1,38 +1,40 @@
-# Biblioteca de Jogos — Fila Circular em Java
+# Biblioteca de Jogos — Java + JDBC (MySQL / MariaDB)
 
-Projeto referente à primeira entrega da disciplina **Programar em Linguagem Orientada à Objeto Avançada**, do curso superior de Análise e Desenvolvimento de Sistemas.
+Projeto referente à segunda entrega da disciplina **Programar em Linguagem Orientada à Objeto Avançada**, do curso superior de Análise e Desenvolvimento de Sistemas.
 
 Equipe:
 Renato Pinto Cavalcanti, matrícula: 2615050032
 
 ## Resumo
 
-Aplicação de console em Java que simula uma biblioteca de jogos de um usuário utilizando a estrutura de dados **Fila Circular** implementada sobre um vetor (`array`), sem uso de coleções prontas da linguagem para o armazenamento.
+Evolução do sistema da Entrega 1: o armazenamento em vetor (`FilaCircular`) foi substituído por persistência em banco de dados relacional (MySQL) utilizando JDBC e o padrão DAO.
 
-A biblioteca inicia com capacidade para 10 jogos (5 já cadastrados inicialmente) e oferece um menu interativo para:
+O banco possui duas tabelas relacionadas por chave estrangeira (`plataformas` e `jogos`), e ambas contam com todas as operações CRUD no menu interativo:
 
-1. **Adicionar jogo** (inserção no fim da fila, com verificação de duplicidade e capacidade);
-2. **Remover jogo pelo nome** (remoção preservando a ordem circular dos demais itens);
-3. **Buscar jogo pelo nome** (recuperação do objeto a partir de um atributo);
-4. **Listar todos os jogos** (do início ao fim da fila);
-5. **Contar jogos** (quantidade atual e capacidade total);
-6. **Consultar posição de um jogo** (exibindo também o jogo que está à frente e o que vem após).
+- **SELECT todos** (`listarTodos`)
+- **SELECT por ID** (`buscarPorId`)
+- **INSERT** (`inserir`)
+- **UPDATE** (`atualizar`)
+- **DELETE** (`deletar`)
+
 ## Estrutura do Projeto
 
 ```text
-src/
-├── application/
-│   └── BibliotecaJogos.java   # Classe principal com o menu interativo
-└── entities/
-    ├── FilaCircular.java      # Implementação da Fila Circular de jogos
-    └── Jogo.java              # Classe que representa o item Jogo
-```
-
-## Como Compilar e Executar
-
-A partir da pasta raiz do projeto:
-
-```powershell
-javac -encoding UTF-8 -d out src\entities\*.java src\application\*.java
-java -cp out application.BibliotecaJogos
+├── db.properties.example          # Modelo de configuração da conexão JDBC
+├── lib/
+│   └── mysql-connector-j-9.1.0.jar
+├── sql/
+│   └── schema.sql                 # Script de criação do banco, tabelas e dados iniciais (DBeaver)
+└── src/
+    ├── application/
+    │   └── BibliotecaJogos.java   # Classe principal com o menu interativo CRUD
+    ├── dao/
+    │   ├── JogoDAO.java           # Queries JDBC para a tabela jogos (com JOIN em plataformas)
+    │   └── PlataformaDAO.java     # Queries JDBC para a tabela plataformas
+    ├── db/
+    │   ├── DatabaseConnection.java# Gerenciamento da conexão JDBC via db.properties
+    │   └── DbException.java       # Exceção para erros de acesso ao banco
+    └── entities/
+        ├── Jogo.java              # Entidade Jogo
+        └── Plataforma.java        # Entidade Plataforma
 ```

@@ -2,18 +2,32 @@ package entities;
 
 public class Jogo {
 
+    private Integer id;
     private String nome;
     private String genero;
-    private String plataforma;
     private int anoLancamento;
     private double horasJogadas;
+    private Plataforma plataforma;
 
-    public Jogo(String nome, String genero, String plataforma, int anoLancamento, double horasJogadas) {
+    public Jogo(Integer id, String nome, String genero, int anoLancamento, double horasJogadas, Plataforma plataforma) {
+        this.id = id;
         this.nome = nome;
         this.genero = genero;
-        this.plataforma = plataforma;
         this.anoLancamento = anoLancamento;
         this.horasJogadas = horasJogadas;
+        this.plataforma = plataforma;
+    }
+
+    public Jogo(String nome, String genero, int anoLancamento, double horasJogadas, Plataforma plataforma) {
+        this(null, nome, genero, anoLancamento, horasJogadas, plataforma);
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getNome() {
@@ -32,14 +46,6 @@ public class Jogo {
         this.genero = genero;
     }
 
-    public String getPlataforma() {
-        return plataforma;
-    }
-
-    public void setPlataforma(String plataforma) {
-        this.plataforma = plataforma;
-    }
-
     public int getAnoLancamento() {
         return anoLancamento;
     }
@@ -56,11 +62,23 @@ public class Jogo {
         this.horasJogadas = horasJogadas;
     }
 
+    public Plataforma getPlataforma() {
+        return plataforma;
+    }
+
+    public void setPlataforma(Plataforma plataforma) {
+        this.plataforma = plataforma;
+    }
+
     @Override
     public String toString() {
-        return "{Jogo: " + nome
+        String nomePlataforma = (plataforma != null)
+                ? plataforma.getNome() + " (ID " + plataforma.getId() + ")"
+                : "N/A";
+        return "{ID: " + id
+                + ", Jogo: " + nome
                 + ", Genero: " + genero
-                + ", Plataforma: " + plataforma
+                + ", Plataforma: " + nomePlataforma
                 + ", Ano: " + anoLancamento
                 + ", Horas jogadas: " + horasJogadas + "}";
     }
